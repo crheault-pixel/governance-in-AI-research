@@ -1,13 +1,10 @@
-// Sample content for layout testing only. Status labels and texts are placeholders.
-// Each card is one object; in the real repo each card becomes a Markdown file with this metadata as frontmatter.
-
 window.PHASES = [
   { id: "intake",  n: "1", name: "Project intake",        blurb: "Scope the work, screen for risk, set up partners and data basics." },
   { id: "design",  n: "2", name: "Research design",       blurb: "Choose methods, safeguards and an evaluation plan before you build." },
   { id: "execute", n: "3", name: "Execute & iterate",     blurb: "Run experiments, watch for surprises, know when to pause." },
   { id: "publish", n: "4", name: "Publication & sharing", blurb: "Document, review and release responsibly." },
   { id: "monitor", n: "5", name: "Ongoing monitoring",    blurb: "If applicable: keep watching, retain or delete data, close out." },
-  { id: "anytime", n: "∞", name: "Anytime",               blurb: "Cards you may need at any phase." }
+  { id: "anytime", n: "∞", name: "Data Management",       blurb: "Good data practices at every step" }
 ];
 
 window.TRACKS = {
@@ -18,7 +15,6 @@ window.TRACKS = {
 };
 
 window.TYPES = { decision: "Decision", artifact: "Artifact", practice: "Practice", trigger: "Trigger" };
-window.STATUSES = { required: "Required", expected: "Expected", recommended: "Recommended" };
 
 window.ROUTER = [
   { label: "Start a new project",             ids: ["project-scope", "risk-screen", "partners-coi"] },
@@ -31,7 +27,7 @@ window.ROUTER = [
 
 window.CARDS = [
   {
-    id: "project-scope", title: "Scope the project", phase: "intake", track: "general", type: "decision", status: "expected", time: "30 min",
+    id: "project-scope", title: "Scope the project", phase: "intake", track: "general", type: "decision",
     why: "Vague scope is how a small study quietly becomes something no one reviewed.",
     when: "At the start of every project.",
     think: ["What question are we answering, and what are we explicitly not doing?", "Who could be affected by the work or its results?", "What are we assuming that we have not checked?"],
@@ -41,7 +37,7 @@ window.CARDS = [
     resources: [{ label: "Project definition template", note: "placeholder" }]
   },
   {
-    id: "risk-screen", title: "Screen for risk (incl. dual use)", phase: "intake", track: "general", type: "decision", status: "required", time: "15 min",
+    id: "risk-screen", title: "Screen for risk (incl. dual use)", phase: "intake", track: "general", type: "decision",
     why: "A project that seemed benign can enable misuse, and it is cheapest to notice before design work starts.",
     when: "Always at intake. Takes minutes for low-risk work.",
     think: ["Could the model, data or results meaningfully help someone cause harm?", "Does it involve personal, sensitive or partner-restricted data?", "Who is affected if it fails or is misused?", "Is there foreign-partner, funding or export-control exposure?"],
@@ -51,7 +47,7 @@ window.CARDS = [
     resources: [{ label: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "go deeper" }, { label: "Screening form", note: "placeholder" }]
   },
   {
-    id: "partners-coi", title: "Check partners, funding & conflicts", phase: "intake", track: "partners", type: "decision", status: "required", time: "20 min",
+    id: "partners-coi", title: "Check partners, funding & conflicts", phase: "intake", track: "partners", type: "decision",
     why: "Funders and partners can shape what you may publish, share or use, and conflicts are easiest to handle when disclosed early.",
     when: "When any external funder, partner or institution is involved.",
     think: ["Who funds this and do they have publication or IP conditions?", "Does any partner have access to our data or outputs?", "Does anyone involved have a conflict of interest?"],
@@ -61,7 +57,7 @@ window.CARDS = [
     resources: [{ label: "Research security guidance for partnerships", note: "placeholder" }]
   },
   {
-    id: "privacy-consent", title: "Confirm privacy & consent basis", phase: "intake", track: "data", type: "decision", status: "required", time: "20 min",
+    id: "privacy-consent", title: "Confirm privacy & consent basis", phase: "intake", track: "data", type: "decision",
     why: "Whether you may use the data at all depends on how it was collected and what people agreed to.",
     when: "Before using any data that relates to people.",
     think: ["Do the data relate to identifiable people, directly or by combination?", "What did people consent to, and does this use fit?", "Is an ethics board review needed?"],
@@ -71,7 +67,7 @@ window.CARDS = [
     resources: [{ label: "Ethics board / privacy office contact", note: "local config" }]
   },
   {
-    id: "licensing-in", title: "Check inbound licences & terms", phase: "intake", track: "data", type: "decision", status: "expected", time: "15 min",
+    id: "licensing-in", title: "Check inbound licences & terms", phase: "intake", track: "data", type: "decision",
     why: "Datasets, models and APIs come with licences and terms that can limit use or release.",
     when: "Whenever you bring in a dataset, model, code or API.",
     think: ["Does the licence allow our use, including release of results or derived models?", "Are there use restrictions or attribution duties?"],
@@ -81,7 +77,7 @@ window.CARDS = [
     resources: [{ label: "Inputs register template", note: "placeholder" }]
   },
   {
-    id: "ai-tools-data", title: "Decide which AI tools may see which data", phase: "intake", track: "ai-work", type: "decision", status: "required", time: "10 min",
+    id: "ai-tools-data", title: "Decide which AI tools may see which data", phase: "intake", track: "ai-work", type: "decision",
     why: "Pasting project data into an external AI tool can be an unreviewed disclosure.",
     when: "Before using any AI assistant, coding tool or agent on project material.",
     think: ["What is the most sensitive thing this tool could see?", "Where does the data go and is it retained or used for training?", "Is there an approved tool for this data class?"],
@@ -91,7 +87,7 @@ window.CARDS = [
     resources: [{ label: "Approved tools list", note: "local config" }]
   },
   {
-    id: "safeguards", title: "Set technical safeguards", phase: "design", track: "general", type: "practice", status: "expected", time: "1 hour",
+    id: "safeguards", title: "Set technical safeguards", phase: "design", track: "general", type: "practice",
     why: "Access, secrets and model weights are easy to leave exposed during fast experimentation.",
     when: "When setting up your environment and again if the risk level changes.",
     think: ["Who needs access to data, code and weights, and who does not?", "Where are secrets and credentials kept?"],
@@ -101,7 +97,7 @@ window.CARDS = [
     resources: [{ label: "Environment security checklist", note: "placeholder" }]
   },
   {
-    id: "dataset-eval", title: "Evaluate a dataset before use", phase: "design", track: "data", type: "practice", status: "expected", time: "1 to 3 hours",
+    id: "dataset-eval", title: "Evaluate a dataset before use", phase: "design", track: "data", type: "practice",
     why: "Problems in the data (gaps, bias, label noise, contamination) become problems in every result.",
     when: "Before training or evaluating on any new dataset.",
     think: ["Who or what is missing from this data?", "How were labels produced, and by whom?", "Could the evaluation data overlap with training data?"],
@@ -111,7 +107,7 @@ window.CARDS = [
     resources: [{ label: "Datasheets for Datasets (Gebru et al.)", url: "https://arxiv.org/abs/1803.09010", note: "template basis" }]
   },
   {
-    id: "eval-plan", title: "Write an evaluation plan", phase: "design", track: "general", type: "artifact", status: "expected", time: "1 hour",
+    id: "eval-plan", title: "Write an evaluation plan", phase: "design", track: "general", type: "artifact",
     why: "Deciding what 'good' and 'unsafe' mean before you see results keeps evaluation honest.",
     when: "Before running main experiments.",
     think: ["What capabilities and risks should we test?", "What would make us stop or change course?", "Do we test misuse, not only typical use?"],
@@ -121,7 +117,7 @@ window.CARDS = [
     resources: [{ label: "Evaluation plan template", note: "placeholder" }]
   },
   {
-    id: "experiment-log", title: "Keep an experiment and decision log", phase: "execute", track: "general", type: "practice", status: "recommended", time: "ongoing",
+    id: "experiment-log", title: "Keep an experiment and decision log", phase: "execute", track: "general", type: "practice",
     why: "A log makes results reproducible and shows later why you decided what you did.",
     when: "Throughout execution.",
     think: ["Could someone else reproduce this run?", "Did we change plans, and why?"],
@@ -131,7 +127,7 @@ window.CARDS = [
     resources: [{ label: "Log template", note: "placeholder" }]
   },
   {
-    id: "ai-autonomy", title: "Set review rules for AI-assisted work", phase: "execute", track: "ai-work", type: "practice", status: "expected", time: "15 min",
+    id: "ai-autonomy", title: "Set review rules for AI-assisted work", phase: "execute", track: "ai-work", type: "practice",
     why: "AI tools can produce plausible errors in code, analysis and text, and agents can take actions you did not intend.",
     when: "When AI writes code, analysis or text, or when an agent acts on your behalf.",
     think: ["What can go wrong if this output is wrong and nobody checks?", "What may the agent do without asking?"],
@@ -141,7 +137,7 @@ window.CARDS = [
     resources: [{ label: "AI use guidance", note: "placeholder" }]
   },
   {
-    id: "stop-escalate", title: "Know when to pause and escalate", phase: "execute", track: "general", type: "trigger", status: "required", time: "5 min",
+    id: "stop-escalate", title: "Know when to pause and escalate", phase: "execute", track: "general", type: "trigger",
     why: "Concerning results are easier to handle when you already agreed what triggers a pause.",
     when: "Whenever results or behaviour are unexpected or concerning.",
     think: ["Is this result more capable or more risky than planned?", "Would we be comfortable explaining this decision later?"],
@@ -151,7 +147,7 @@ window.CARDS = [
     resources: [{ label: "Escalation contact", note: "local config" }]
   },
   {
-    id: "model-card", title: "Write a model card", phase: "publish", track: "general", type: "artifact", status: "expected", time: "2 hours",
+    id: "model-card", title: "Write a model card", phase: "publish", track: "general", type: "artifact",
     why: "Users need to know what a model is for, how it was tested and where it fails.",
     when: "Before releasing or sharing a model.",
     think: ["Who should and should not use this?", "What were the known limits and failure modes?"],
@@ -161,7 +157,7 @@ window.CARDS = [
     resources: [{ label: "Model Cards for Model Reporting (Mitchell et al.)", url: "https://arxiv.org/abs/1810.03993", note: "template basis" }]
   },
   {
-    id: "pre-pub", title: "Run a pre-publication review", phase: "publish", track: "general", type: "decision", status: "required", time: "1 to 2 days",
+    id: "pre-pub", title: "Run a pre-publication review", phase: "publish", track: "general", type: "decision",
     why: "A last check catches leaks, overclaims and misuse risks before they are public.",
     when: "Before submitting a paper, releasing code, data or weights.",
     think: ["Does the release include anything sensitive or restricted?", "Could the artifact be misused, and have we reduced that risk?", "Do claims match the evidence?"],
@@ -171,7 +167,7 @@ window.CARDS = [
     resources: [{ label: "Release decision form", note: "placeholder" }]
   },
   {
-    id: "licensing-out", title: "Choose outbound licence & access", phase: "publish", track: "data", type: "decision", status: "expected", time: "30 min",
+    id: "licensing-out", title: "Choose outbound licence & access", phase: "publish", track: "data", type: "decision",
     why: "The licence and access level decide how others can use what you release.",
     when: "When releasing code, data or models.",
     think: ["Open, gated or not released?", "Should use restrictions apply?"],
@@ -181,7 +177,7 @@ window.CARDS = [
     resources: [{ label: "Licence chooser", note: "placeholder" }]
   },
   {
-    id: "ai-disclosure", title: "Disclose how AI was used", phase: "publish", track: "ai-work", type: "artifact", status: "expected", time: "20 min",
+    id: "ai-disclosure", title: "Disclose how AI was used", phase: "publish", track: "ai-work", type: "artifact",
     why: "Readers and reviewers need to know where AI contributed so they can judge the work.",
     when: "When writing up or releasing results.",
     think: ["Where did AI help (code, analysis, writing)?", "What did a human verify?"],
@@ -191,7 +187,7 @@ window.CARDS = [
     resources: [{ label: "AI Usage Cards", note: "example format" }]
   },
   {
-    id: "retention-closeout", title: "Plan retention and closeout", phase: "monitor", track: "data", type: "practice", status: "expected", time: "30 min",
+    id: "retention-closeout", title: "Plan retention and closeout", phase: "monitor", track: "data", type: "practice",
     why: "Data kept longer than needed is risk without benefit.",
     when: "Decide at intake, carry out at project end.",
     think: ["How long do we need this data, and who decides?", "What must be archived and what deleted?"],
@@ -201,7 +197,7 @@ window.CARDS = [
     resources: [{ label: "Retention schedule", note: "local config" }]
   },
   {
-    id: "incident", title: "Respond to an incident", phase: "anytime", track: "general", type: "trigger", status: "required", time: "start now",
+    id: "incident", title: "Respond to an incident", phase: "anytime", track: "general", type: "trigger",
     why: "Data leaks, exposed credentials or unsafe findings need fast, calm handling.",
     when: "As soon as you notice something went wrong, at any phase.",
     think: ["What happened, and is it still happening?", "Who could be affected?"],
