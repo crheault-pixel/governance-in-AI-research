@@ -1,3 +1,6 @@
+// Sample content for layout testing only. Texts are placeholders.
+// Each card is one object; in the real repo each card becomes a Markdown file with this metadata as frontmatter.
+
 window.PHASES = [
   { id: "intake",  n: "1", name: "Project intake",        blurb: "Scope the work, screen for risk, set up partners and data basics." },
   { id: "design",  n: "2", name: "Research design",       blurb: "Choose methods, safeguards and an evaluation plan before you build." },
