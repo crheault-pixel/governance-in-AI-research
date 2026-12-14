@@ -1,7 +1,7 @@
 (function () {
   "use strict";
-  var CARDS = window.CARDS, PHASES = window.PHASES, TRACKS = window.TRACKS, TYPES = window.TYPES, STATUSES = window.STATUSES, ROUTER = window.ROUTER;
-  var state = { track: null, type: null, status: null, q: "", route: null };
+  var CARDS = window.CARDS, PHASES = window.PHASES, TRACKS = window.TRACKS, TYPES = window.TYPES, ROUTER = window.ROUTER;
+  var state = { track: null, type: null, q: "", route: null };
 
   function h(tag, attrs, kids) {
     var el = document.createElement(tag);
@@ -19,7 +19,6 @@
     if (state.route && state.route.ids.indexOf(c.id) === -1) return false;
     if (state.track && c.track !== state.track) return false;
     if (state.type && c.type !== state.type) return false;
-    if (state.status && c.status !== state.status) return false;
     if (state.q) {
       var hay = (c.title + " " + c.why + " " + c.think.join(" ") + " " + c.do.join(" ")).toLowerCase();
       if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
@@ -51,7 +50,6 @@
     f.innerHTML = "";
     f.appendChild(chipRow("Track", TRACKS, "track"));
     f.appendChild(chipRow("Type", TYPES, "type"));
-    f.appendChild(chipRow("Status", STATUSES, "status"));
   }
 
   function cardEl(c) {
@@ -59,10 +57,8 @@
       h("h3", { text: c.title }),
       h("p", { text: c.why }),
       h("div", { class: "meta" }, [
-        h("span", { class: "badge status-" + c.status, text: STATUSES[c.status] }),
         h("span", { class: "badge", text: TYPES[c.type] }),
-        h("span", { class: "badge", text: TRACKS[c.track] }),
-        h("span", { class: "badge", text: "⏱ " + c.time })
+        h("span", { class: "badge", text: TRACKS[c.track] })
       ])
     ]);
     return btn;
@@ -95,9 +91,9 @@
     line.innerHTML = "";
     line.appendChild(h("span", { text: total + " of " + CARDS.length + " cards shown" }));
     if (state.route) line.appendChild(h("span", { text: "For: " + state.route.label }));
-    var active = state.route || state.track || state.type || state.status || state.q;
+    var active = state.route || state.track || state.type || state.q;
     if (active) line.appendChild(h("button", { class: "linkbtn", type: "button", text: "Clear all",
-      onclick: function () { state = { track: null, type: null, status: null, q: "", route: null }; document.getElementById("q").value = ""; renderAll(); } }));
+      onclick: function () { state = { track: null, type: null, q: "", route: null }; document.getElementById("q").value = ""; renderAll(); } }));
   }
 
   function list(items, ordered) {
@@ -114,11 +110,9 @@
       h("button", { class: "dlg-close", type: "button", "aria-label": "Close", text: "✕", onclick: function () { dlg.close(); } }),
       h("h2", { text: c.title }),
       h("div", { class: "chips" }, [
-        h("span", { class: "badge status-" + c.status, text: STATUSES[c.status] }),
         h("span", { class: "badge", text: TYPES[c.type] }),
         h("span", { class: "badge", text: TRACKS[c.track] }),
-        h("span", { class: "badge", text: ph.name }),
-        h("span", { class: "badge", text: "⏱ " + c.time })
+        h("span", { class: "badge", text: ph.name })
       ])
     ]));
     var res = h("ul", {}, c.resources.map(function (r) {
