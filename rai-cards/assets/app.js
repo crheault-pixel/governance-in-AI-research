@@ -45,33 +45,39 @@
       ])
     ]);
 
-    var face = h("button", { class: "card-face", type: "button", "aria-expanded": "false", "aria-controls": bodyId }, [
+    var face = h("button", { class: "card-face", type: "button", "aria-haspopup": "dialog" }, [
       h("h3", { text: c.title }),
       h("div", { class: "meta" }, [
         tierTag(c),
         h("span", { class: "tag section", text: s.name }),
         h("span", { class: "tag tpl", text: plural(nTpl, "template") }),
-        h("span", { class: "chev", "aria-hidden": "true", text: "▾" })
+        h("span", { class: "chev", "aria-hidden": "true", text: "↗" })
       ])
     ]);
 
     var card = h("article", { class: "card", id: id, "data-s": c.section }, [face, body]);
-    face.addEventListener("click", function () { toggle(card, face.getAttribute("aria-expanded") !== "true"); });
+    face.addEventListener("click", function () { openOverlay(card); });
     return card;
   }
 
-  function toggle(card, open) {
-    var face = card.querySelector(".card-face"), body = card.querySelector(".card-body");
-    card.classList.toggle("open", open);
-    face.setAttribute("aria-expanded", String(open));
-    body.hidden = !open;
-    if (open) {
-      history.replaceState(null, "", "#" + card.id);
-      card.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    } else if (location.hash === "#" + card.id) {
-      history.replaceState(null, "", location.pathname);
-    }
+  // Opens a card on top of the page. Copies the card's title, tags and hidden details into the overlay.
+  var overlay = document.getElementById("overlay");
+  function openOverlay(card) {
+    var details = card.querySelector(".card-body").cloneNode(true);
+    details.hidden = false;
+    details.removeAttribute("id");
+    overlay.setAttribute("data-s", card.getAttribute("data-s"));
+    overlay.innerHTML = "";
+    overlay.appendChild(h("button", { class: "close", type: "button", "aria-label": "Close", text: "✕",
+      onclick: function () { overlay.close(); } }));
+    overlay.appendChild(card.querySelector("h3").cloneNode(true));
+    overlay.appendChild(card.querySelector(".meta").cloneNode(true));
+    overlay.appendChild(details);
+    overlay.showModal();
+    history.replaceState(null, "", "#" + card.id);
   }
+  overlay.addEventListener("close", function () { history.replaceState(null, "", location.pathname); });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.close(); }); // click outside closes
 
   // Legend at the top
   var legend = document.getElementById("legend");
@@ -102,6 +108,7 @@
   // Open a card from a link like #risk-screening
   if (location.hash.length > 1) {
     var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target && target.classList.contains("card")) toggle(target, true);
+    if (target && target.classList.contains("card")) openOverlay(target);
   }
 })();
+
