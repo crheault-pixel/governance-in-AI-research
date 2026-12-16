@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsible Research Cards</title>
+  <meta name="description" content="Action cards for responsible AI research, organised by research stage.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#sections">Skip to cards</a>
+  <div class="wrap">
+    <nav class="topnav"><a href="../">← Governance in AI research: overview &amp; resources</a></nav>
+    <header class="site">
+      <h1>Responsible Research Cards</h1>
+      <p>Action cards for responsible AI research practice. Open a card to see what to do and which templates to fill in.</p>
+    </header>
+
+    <div class="panel">
+      <h2>I'm about to…</h2>
+      <div id="router"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Filter</h2>
+      <div class="filters" id="filters"></div>
+      <p style="margin:12px 0 0"><label for="q" class="badge" style="border:0;padding-left:0">Search</label><br>
+        <input id="q" type="search" placeholder="Search cards, e.g. consent or risk"></p>
+      <div class="status-line" id="status-line" role="status" aria-live="polite"></div>
+    </div>
+
+    <main id="sections"></main>
+    <dialog id="dlg" aria-label="Card details"></dialog>
+
+    <footer>Work in progress: cards marked <em>Draft</em> are still being written, and levels and template links are added as they are agreed. <a href="../#contribute">Suggest a change</a>.</footer>
+  </div>
+  <script src="data/cards.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

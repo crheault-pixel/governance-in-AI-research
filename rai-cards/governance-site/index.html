@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Governance in AI research</title>
+  <meta name="description" content="A practical toolkit for responsible AI research: action cards, templates and resources.">
+  <link rel="stylesheet" href="rai-cards/assets/style.css">
+  <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Governance in AI research</p>
+      <h1>Doing AI research responsibly, one step at a time</h1>
+      <p class="intro">A practical toolkit for researchers. It covers what to check at each stage of a project, what to write down, and where to find help. It is meant to support good judgment, not replace it.</p>
+      <p class="cta-row">
+        <a class="cta" href="rai-cards/">Open the Responsible Research Cards →</a>
+        <a class="cta secondary" href="#templates">Browse templates</a>
+      </p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#how">How it works</a><a href="#levels">Levels</a><a href="#templates">Templates</a><a href="#resources">Resources</a><a href="#contacts">Who to ask</a><a href="#glossary">Glossary</a><a href="#contribute">Contribute</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="how" class="block">
+        <h2>How it works</h2>
+        <p class="sub">Every research project moves through five stages. Two topics, data handling and the use of AI in your own work, apply at every stage. Each card is one thing to do, with the templates that help you document it.</p>
+        <ol class="stages" id="stages"></ol>
+        <div class="cross-row" id="cross"></div>
+      </section>
+
+      <section id="levels" class="block">
+        <h2>Levels</h2>
+        <p class="sub">Each card has a level, so you can see at a glance how much it asks of you.</p>
+        <div class="tiles" id="levels-list"></div>
+      </section>
+
+      <section id="templates" class="block">
+        <h2>Templates</h2>
+        <p class="sub">Every template used by the cards, in one place. Each one lists the cards it belongs to.</p>
+        <div id="tpl-list" class="rows"></div>
+      </section>
+
+      <section id="resources" class="block">
+        <h2>Further resources</h2>
+        <p class="sub">Frameworks, standards and reading for going deeper than the cards.</p>
+        <div id="res-list" class="res-groups"></div>
+      </section>
+
+      <section id="contacts" class="block">
+        <h2>Who to ask</h2>
+        <p class="sub">If a card raises a question you can't answer alone, start here.</p>
+        <dl id="contact-list" class="contacts"></dl>
+      </section>
+
+      <section id="glossary" class="block">
+        <h2>Glossary</h2>
+        <dl id="glossary-list" class="glossary"></dl>
+      </section>
+
+      <section id="contribute" class="block">
+        <h2>Contribute</h2>
+        <p>The cards are written collaboratively and change over time. To suggest a new card, fix something outdated or add a resource, <a href="https://github.com/crheault-pixel/governance-in-AI-research/issues">open an issue on GitHub</a>.</p>
+        <p class="muted" id="progress"></p>
+      </section>
+    </main>
+
+    <footer>Governance in AI research · <a href="https://github.com/crheault-pixel/governance-in-AI-research">Source on GitHub</a></footer>
+  </div>
+  <script src="rai-cards/data/cards.js"></script>
+  <script src="assets/resources.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>
