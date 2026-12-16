@@ -2,7 +2,7 @@
 
 These guidelines are meant for research teams working in AI. They outline best practices to introduce at different stages of the research lifecycle. They aim to bring reflexivity into the research process and to equip research teams with actionable templates, activities and workshops for each stage.
 
-### [→ View the cards](https://crheault-pixel.github.io/governance-in-AI-research/)
+### [→ View the cards](https://crheault-pixel.github.io/governance-in-AI-research/rai-cards)
 
 ---
 
