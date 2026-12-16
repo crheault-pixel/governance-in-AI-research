@@ -49,17 +49,3 @@ For most research, responsible practice should involve good baseline documentati
 
 ---
 
-<details>
-<summary><strong>Editing the cards website</strong></summary>
-
-| Path | What it is |
-|---|---|
-| `index.html` | The cards page |
-| `data/cards.js` | All card content: one entry per card (title, section, tiers, templates, description, actions, resources) |
-| `assets/style.css` | Layout, section colours and the card overlay |
-| `assets/app.js` | Builds the sections and cards, and opens a card in an overlay when clicked |
-| `rai-cards/index.html` | Redirects the old `/rai-cards/` address to the cards page |
-
-To link to a single card, add its title in lowercase with dashes, e.g. `…/governance-in-AI-research/#risk-screening`.
-
-</details>
