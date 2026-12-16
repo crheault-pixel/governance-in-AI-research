@@ -74,3 +74,14 @@ section.sec { margin: 32px 0 8px; scroll-margin-top: 16px; }
 .res .soon { color: var(--muted); font-size: .85rem; }
 
 footer { margin: 48px 0 40px; color: var(--muted); font-size: .85rem; }
+
+/* Card overlay (opens on top of the page) */
+dialog#overlay { width: min(760px, 92vw); max-height: 88vh; padding: 24px 26px 26px; border: 0; border-top: 6px solid var(--c); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+dialog#overlay::backdrop { background: rgba(17, 24, 39, .55); }
+dialog#overlay h3 { margin: 0 36px 10px 0; font-size: 1.45rem; line-height: 1.25; }
+dialog#overlay .meta { margin: 0 0 4px; }
+dialog#overlay .chev { display: none; }
+dialog#overlay .card-body { padding: 0; }
+dialog#overlay .close { position: absolute; top: 14px; right: 14px; font: inherit; font-size: 1.2rem; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+dialog#overlay .close:hover { background: var(--bg); color: var(--text); }
+
